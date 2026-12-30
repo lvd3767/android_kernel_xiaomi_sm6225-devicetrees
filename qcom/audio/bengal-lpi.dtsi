@@ -1,4 +1,4 @@
-&spf_core_platform {
+&q6core {
 	lpi_tlmm: lpi_pinctrl@ac40000 {
 		compatible = "qcom,lpi-pinctrl";
 		reg = <0xa7c0000 0x0>;

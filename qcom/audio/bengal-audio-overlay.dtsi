@@ -164,7 +164,7 @@
 	};
 };
 
-&spf_core_platform  {
+&q6core {
 	bengal_snd: sound {
 		qcom,model = "bengal-idp-snd-card";
 		qcom,msm-mi2s-master = <1>, <1>, <1>, <1>;
@@ -218,13 +218,13 @@
 
 		asoc-codec  = <&stub_codec>, <&bolero_cdc>,
 				<&wcd937x_codec> , <&wsa881x_i2c_e>;
-		asoc-codec-names = "msm-stub-codec.1", "bolero-codec",
+		asoc-codec-names = "msm-stub-codec.1", "bolero_codec",
 				"wcd937x_codec", "wsa-codec0";
 		qcom,wsa-max-devs = <0>;
 		qcom,wsa-devs = <0>;
 		qcom,wsa-aux-dev-prefix = "SpkrMono";
-		qcom,msm_audio_ssr_devs = <&audio_gpr>, <&lpi_tlmm>,
-					<&bolero_cdc>;
+		qcom,msm_audio_ssr_devs = <&audio_apr>, <&q6core>,
+					<&bolero_cdc>, <&lpi_tlmm>;
 	};
 
 	cdc_pri_mi2s_gpios: pri_mi2s_pinctrl {
@@ -358,7 +358,7 @@ fsa4480:
 		compatible = "qcom,audio-ref-clk";
 		qcom,codec-ext-clk-src = <AUDIO_LPASS_MCLK>;
 		qcom,codec-lpass-ext-clk-freq = <19200000>;
-		qcom,codec-lpass-clk-id = <0x307>;
+		qcom,codec-lpass-clk-id = <0x30B>;
 		#clock-cells = <1>;
 	};
 
@@ -366,9 +366,13 @@ fsa4480:
 		compatible = "qcom,audio-ref-clk";
 		qcom,codec-ext-clk-src = <AUDIO_LPASS_MCLK_8>;
 		qcom,codec-lpass-ext-clk-freq = <19200000>;
-		qcom,codec-lpass-clk-id = <0x308>;
+		qcom,codec-lpass-clk-id = <0x310>;
 		#clock-cells = <1>;
 	};
+};
+
+&va_cdc_dma_0_tx {
+	qcom,msm-dai-is-island-supported = <1>;
 };
 
 &adsp_loader {
