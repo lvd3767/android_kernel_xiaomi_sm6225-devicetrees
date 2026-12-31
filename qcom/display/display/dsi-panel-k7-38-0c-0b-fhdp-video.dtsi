@@ -37,8 +37,8 @@ dsi_k7_38_0c_0b_video:
 		qcom,mdss-dsi-bl-inverted-dbv;
 		qcom,mdss-brightness-max-level = <2047>;
 		qcom,mdss-dsi-reset-sequence = <1 10 0 10 1 10>;
-		qcom,mdss-pan-physical-width-dimension = <67>;
-		qcom,mdss-pan-physical-height-dimension = <149>;
+		qcom,mdss-pan-physical-width-dimension = <670>;
+		qcom,mdss-pan-physical-height-dimension = <1486>;
 		qcom,mdss-dsi-te-pin-select = <1>;
 		qcom,mdss-dsi-wr-mem-start = <0x2c>;
 		qcom,mdss-dsi-wr-mem-continue = <0x3c>;
